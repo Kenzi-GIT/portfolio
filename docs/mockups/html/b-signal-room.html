@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Kenji Ratanaputra — Signal Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D10;
+    --panel:#14181D;
+    --panel-2:#101318;
+    --text:#E6E8EB;
+    --muted:#8A929C;
+    --green:#7CFFB2;
+    --amber:#F5B84B;
+    --line:#26303A;
+    --line-soft:rgba(124,255,178,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    width:1440px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:1440px;
+    padding:24px 56px 30px;
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+    background-size:40px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .page:before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 74% 12%,rgba(124,255,178,.09),transparent 28%),
+      radial-gradient(circle at 8% 52%,rgba(245,184,75,.05),transparent 24%);
+    pointer-events:none;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}
+  .brand .dot{width:7px;height:7px;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .links{display:flex;gap:24px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .links a{color:var(--muted);text-decoration:none}
+  .status{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:7px 10px;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+  .status i{width:5px;height:5px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+  .hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:42px;align-items:center;padding:42px 0 30px;position:relative;z-index:2}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  h1{font-size:64px;line-height:.98;letter-spacing:-.045em;font-weight:600;margin:15px 0 18px;max-width:600px}
+  h1 span{color:var(--green)}
+  .role{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+  .intro{font-size:14.5px;line-height:1.65;color:var(--muted);max-width:500px;margin:0}
+  .intro b{color:var(--text);font-weight:500}
+  .actions{display:flex;gap:10px;margin-top:24px}
+  .btn{border:1px solid var(--line);padding:11px 15px;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+  .btn-solid{background:var(--green);border-color:var(--green);color:#06110B}
+  .btn-ghost{color:var(--text)}
+  .meta{margin-top:22px;font-family:"JetBrains Mono",monospace;font-size:8.5px;line-height:1.8;color:var(--muted);letter-spacing:.02em;max-width:520px}
+  .meta b{color:var(--green);font-weight:400}
+  .visual{position:relative;min-height:500px}
+  .system{position:absolute;right:0;top:0;width:650px;border:1px solid var(--line);background:linear-gradient(180deg,#12161B,#0E1115);box-shadow:0 0 0 1px rgba(124,255,178,.04),0 24px 70px rgba(0,0,0,.35)}
+  .system-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:9px 12px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .system-head b{color:var(--green);font-weight:400}
+  .system svg{display:block;width:100%;height:auto}
+  .portrait{position:absolute;left:0;bottom:-10px;width:228px;height:280px;border:1px solid var(--line);background:#0D1014;box-shadow:0 0 0 1px rgba(124,255,178,.08);overflow:hidden}
+  .portrait svg{display:block;width:100%;height:100%}
+  .portrait .tag{position:absolute;left:8px;bottom:8px;right:8px;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.08em;color:var(--green);background:rgba(11,13,16,.82);border:1px solid var(--line);padding:5px 6px;display:flex;justify-content:space-between}
+  .rule{display:flex;align-items:center;gap:14px;margin:6px 0 18px;position:relative;z-index:2}
+  .rule span{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .rule:after{content:"";height:1px;background:var(--line);flex:1}
+  .work{position:relative;z-index:2}
+  .work-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  .work-head h2{font-size:32px;letter-spacing:-.03em;font-weight:600;margin:0}
+  .filters{display:flex;gap:6px}
+  .filter{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted);background:var(--panel-2)}
+  .filter.active{border-color:var(--green);color:var(--green);background:rgba(124,255,178,.06)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:318px}
+  .preview{height:160px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:var(--panel-2)}
+  .preview .fig{position:absolute;top:8px;left:9px;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.08em;color:var(--muted);z-index:2}
+  .preview .metric{position:absolute;top:8px;right:9px;font-family:"JetBrains Mono",monospace;font-size:8px;color:var(--green);z-index:2}
+  .preview svg{display:block;width:100%;height:100%}
+  .card-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{font-size:19px;letter-spacing:-.02em;font-weight:600;margin:0;line-height:1.1}
+  .card p{font-size:10.5px;line-height:1.5;color:var(--muted);margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.04em;border:1px solid var(--line);padding:3px 5px;color:var(--muted)}
+  .small-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px;margin-top:14px;border-top:1px solid var(--line)}
+  .small-item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+  .small-item b{font-weight:500;color:var(--text)}
+  .small-item span{font-family:"JetBrains Mono",monospace;font-size:7.5px;text-align:right;white-space:nowrap}
+  .lower{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;margin-top:20px;position:relative;z-index:2}
+  .lower h3{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+  .exp-row{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:10.5px;line-height:1.45}
+  .exp-row time{font-family:"JetBrains Mono",monospace;font-size:8px;color:var(--green)}
+  .exp-row b{display:block;font-size:11px;color:var(--text);font-weight:500}
+  .exp-row span{color:var(--muted)}
+  .toolbox{display:flex;flex-wrap:wrap;gap:5px}
+  .toolbox span{font-family:"JetBrains Mono",monospace;font-size:8px;border:1px solid var(--line);padding:5px 7px;color:var(--muted);background:var(--panel-2)}
+  .cert{margin-top:12px;border:1px solid var(--line);background:var(--panel);padding:10px 12px}
+  .cert small{font-family:"JetBrains Mono",monospace;font-size:8px;color:var(--green);letter-spacing:.08em;text-transform:uppercase}
+  .cert div{font-size:16px;margin-top:3px;letter-spacing:-.01em}
+  .off{margin-top:18px;position:relative;z-index:2}
+  .off-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+  .off-head h3{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+  .off-head span{font-family:"JetBrains Mono",monospace;font-size:8px;color:var(--muted)}
+  .off-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .off-card{border:1px solid var(--line);height:104px;position:relative;overflow:hidden;background:var(--panel-2);filter:grayscale(1)}
+  .off-card .cap{position:absolute;left:8px;bottom:7px;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.06em;color:var(--text);background:rgba(11,13,16,.8);padding:4px 5px;border:1px solid var(--line)}
+  .footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;position:relative;z-index:2}
+  .footer .mail{font-size:20px;letter-spacing:-.02em}
+  .footer-links{display:flex;gap:16px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .footer-links a{color:var(--text);text-decoration:none}
+  .scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(124,255,178,.25),transparent);animation:scan 6s linear infinite;pointer-events:none;z-index:3}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  @keyframes scan{0%{top:0}100%{top:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="scan"></div>
+  <header class="nav">
+    <div class="brand"><span class="dot"></span> KENJI.R // DATA SYSTEMS</div>
+    <nav class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#community">Community</a><a href="#contact">Contact</a></nav>
+    <div class="status"><i></i> Open to internship</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Data Analyst / Data Engineer — Yogyakarta</div>
+      <h1>Clean data.<br>Clear decisions.<br><span>Systems that hold.</span></h1>
+      <div class="role">CS at UGM · currently at Diskominfo Kulon Progo</div>
+      <p class="intro">I build the unglamorous part: <b>pipelines, validation, and analysis</b> that people can actually trust. From scraper to dashboard, from notebook to service.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#contact">Download CV ↗</a>
+        <a class="btn btn-ghost" href="#work">View Work →</a>
+      </div>
+      <div class="meta"><b>STATUS</b> — AWS Certified AI Practitioner · President, Kamadhis UGM · 30 members / 8 divisions</div>
+    </div>
+    <div class="visual">
+      <div class="system">
+        <div class="system-head"><span>PIPELINE / PERSONAL STACK</span><b>LIVE · 2026</b></div>
+        <svg viewBox="0 0 650 430" aria-label="Signal room data pipeline">
+          <rect width="650" height="430" fill="#0E1115"/>
+          <g stroke="#26303A" stroke-width="1"><path d="M0 86h650M0 172h650M0 258h650M0 344h650"/><path d="M130 0v430M260 0v430M390 0v430M520 0v430"/></g>
+          <g stroke="#7CFFB2" stroke-width="1.5" opacity=".65">
+            <path d="M150 126h60"/><path d="M290 126h60"/><path d="M430 126h60"/><path d="M540 126h50"/>
+            <path d="M210 154v54h80"/><path d="M350 154v54h80"/><path d="M490 154v54h50"/>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="9" fill="#E6E8EB" text-anchor="middle">
+            <rect x="70" y="98" width="80" height="56" fill="#14181D" stroke="#7CFFB2"/>
+            <text x="110" y="130">SOURCE</text>
+            <rect x="210" y="98" width="80" height="56" fill="#14181D" stroke="#26303A"/>
+            <text x="250" y="130">TRANSFORM</text>
+            <rect x="350" y="98" width="80" height="56" fill="#14181D" stroke="#26303A"/>
+            <text x="390" y="130">MODEL</text>
+            <rect x="490" y="98" width="80" height="56" fill="#7CFFB2" stroke="#7CFFB2"/>
+            <text x="530" y="130" fill="#06110B">INSIGHT</text>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="7.5" fill="#8A929C">
+            <text x="70" y="178">CNBC / JPX / X-RAY</text>
+            <text x="210" y="178">dbt-style checks</text>
+            <text x="350" y="178">sklearn / torch</text>
+            <text x="490" y="178">dashboard / memo</text>
+          </g>
+          <g fill="#7CFFB2"><circle cx="170" cy="126" r="3.5" class="pulse"/><circle cx="310" cy="126" r="3.5"/><circle cx="450" cy="126" r="3.5"/><circle cx="580" cy="126" r="3.5" fill="#F5B84B"/></g>
+          <g font-family="JetBrains Mono,monospace" font-size="7.5" fill="#8A929C">
+            <text x="70" y="250">QUEUE / EVENTS</text><text x="210" y="250">RabbitMQ · Redis</text><text x="350" y="250">retry · DLQ</text><text x="490" y="250">observable</text>
+          </g>
+          <g stroke="#26303A"><rect x="70" y="268" width="160" height="44" fill="#101318"/><rect x="250" y="268" width="160" height="44" fill="#101318"/><rect x="430" y="268" width="160" height="44" fill="#101318"/></g>
+          <g font-family="JetBrains Mono,monospace" font-size="8" fill="#E6E8EB"><text x="82" y="294">fastapi / node</text><text x="262" y="294">pytest / k6</text><text x="442" y="294">prometheus</text></g>
+          <g fill="#F5B84B"><rect x="70" y="340" width="120" height="5"/><rect x="210" y="340" width="82" height="5"/><rect x="310" y="340" width="140" height="5"/><rect x="470" y="340" width="60" height="5"/></g>
+        </svg>
+      </div>
+      <div class="portrait">
+        <svg viewBox="0 0 228 280" aria-label="Portrait placeholder">
+          <rect width="228" height="280" fill="#0D1014"/>
+          <g opacity=".4"><path d="M0 56h228M0 112h228M0 168h228M0 224h228M57 0v280M114 0v280M171 0v280" stroke="#26303A"/></g>
+          <circle cx="114" cy="100" r="44" fill="#2A3A3C"/>
+          <path d="M42 280c0-68 32-108 72-108s72 40 72 108" fill="#2A3A3C"/>
+          <circle cx="114" cy="100" r="44" fill="#7CFFB2" opacity=".12"/>
+        </svg>
+        <div class="tag"><span>KENJI.R</span><span>YOGYAKARTA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <div class="rule"><span>01 / Selected work</span></div>
+    <div class="work-head">
+      <h2>Systems with evidence.</h2>
+      <div class="filters"><span class="filter active">All</span><span class="filter">Analysis</span><span class="filter">Engineering</span><span class="filter">NLP</span><span class="filter">CV</span></div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="preview">
+          <div class="fig">FIG. 01 — DATSAI</div><div class="metric">F1 0.82</div>
+          <svg viewBox="0 0 380 160" preserveAspectRatio="none">
+            <rect width="380" height="160" fill="#0E1115"/>
+            <g stroke="#26303A"><path d="M0 40h380M0 80h380M0 120h380"/><path d="M76 0v160M152 0v160M228 0v160M304 0v160"/></g>
+            <path d="M18 126L64 112L110 118L156 84L202 92L248 58L294 66L340 32L366 42" fill="none" stroke="#7CFFB2" stroke-width="2"/>
+            <path d="M18 126L64 112L110 118L156 84L202 92L248 58L294 66L340 32L366 42V160H18Z" fill="#7CFFB2" opacity=".07"/>
+            <circle cx="340" cy="32" r="4" fill="#F5B84B"/>
+          </svg>
+        </div>
+        <div class="card-body"><h3>Stock Return Prediction</h3><p>JPX data, time-aware splits, Cleanlab, leakage checks. A pipeline designed to survive scrutiny.</p><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Cleanlab</span></div></div>
+      </article>
+      <article class="card">
+        <div class="preview">
+          <div class="fig">FIG. 02 — GEOPOLITICS NLP</div><div class="metric">1.2M tokens</div>
+          <svg viewBox="0 0 380 160" preserveAspectRatio="none">
+            <rect width="380" height="160" fill="#0E1115"/>
+            <g stroke="#26303A"><path d="M0 40h380M0 80h380M0 120h380"/></g>
+            <g fill="#7CFFB2"><rect x="40" y="86" width="22" height="50"/><rect x="78" y="66" width="22" height="70"/><rect x="116" y="98" width="22" height="38"/><rect x="154" y="50" width="22" height="86"/></g>
+            <g fill="#F5B84B"><rect x="220" y="80" width="22" height="56"/><rect x="258" y="58" width="22" height="78"/><rect x="296" y="90" width="22" height="46"/></g>
+            <path d="M20 36h340" stroke="#26303A"/>
+          </svg>
+        </div>
+        <div class="card-body"><h3>Geopolitics &amp; USD/IDR</h3><p>CNBC scraping, sentiment + risk features, TF-IDF/SVD, aligned to Bank Indonesia trading dates.</p><div class="tags"><span class="tag">NLP</span><span class="tag">VADER</span><span class="tag">TF-IDF</span></div></div>
+      </article>
+      <article class="card">
+        <div class="preview">
+          <div class="fig">FIG. 03 — RUANG PUISI</div><div class="metric">8 services</div>
+          <svg viewBox="0 0 380 160" preserveAspectRatio="none">
+            <rect width="380" height="160" fill="#0E1115"/>
+            <g stroke="#26303A"><path d="M40 80h60M140 80h60M240 80h60"/><path d="M100 80v44h40M200 80v44h40M300 80v44h20"/></g>
+            <g fill="#14181D" stroke="#7CFFB2"><rect x="20" y="60" width="60" height="40"/><rect x="120" y="60" width="60" height="40"/><rect x="220" y="60" width="60" height="40"/></g>
+            <g font-family="JetBrains Mono,monospace" font-size="7" fill="#E6E8EB" text-anchor="middle"><text x="50" y="84">API</text><text x="150" y="84">QUEUE</text><text x="250" y="84">WORKER</text></g>
+            <g fill="#14181D" stroke="#26303A"><rect x="70" y="118" width="60" height="26"/><rect x="170" y="118" width="60" height="26"/><rect x="270" y="118" width="60" height="26"/></g>
+            <g fill="#F5B84B"><circle cx="100" cy="80" r="3"/><circle cx="200" cy="80" r="3"/><circle cx="300" cy="80" r="3"/></g>
+          </svg>
+        </div>
+        <div class="card-body"><h3>Ruang Puisi</h3><p>Event-driven poetry platform: 6 APIs, 7 workers, RabbitMQ, Redis, MySQL, observability, live deploy.</p><div class="tags"><span class="tag">FastAPI</span><span class="tag">RabbitMQ</span><span class="tag">Docker</span></div></div>
+      </article>
+    </div>
+    <div class="small-list">
+      <div class="small-item"><b>Weather Anomaly</b><span>IsolationForest · SHAP</span></div>
+      <div class="small-item"><b>TB Detection</b><span>GLCM · SVM</span></div>
+      <div class="small-item"><b>Expert System</b><span>RBR + CBR</span></div>
+      <div class="small-item"><b>CheckThat! Subjectivity</b><span>Transformers</span></div>
+      <div class="small-item"><b>Millionaire Prediction</b><span>MLP · TF/Keras</span></div>
+      <div class="small-item"><b>Wrong-Way Detection</b><span>YOLOv8 · DeepSORT</span></div>
+    </div>
+  </section>
+
+  <section id="about" class="lower">
+    <div>
+      <h3>Experience / leadership</h3>
+      <div class="exp-row"><time>2026 —</time><div><b>Intern, Diskominfo Kulon Progo</b><span>Frontend Next.js for an operational agriculture dashboard. 7-member team.</span></div></div>
+      <div class="exp-row"><time>2026 —</time><div><b>President, Kamadhis UGM</b><span>30 executive members, 8 divisions, budget and external partnerships.</span></div></div>
+      <div class="exp-row"><time>2025 — 26</time><div><b>Coordinator, Dharmasanti Waisak</b><span>49 volunteers; transport, accommodation, and catering at Borobudur.</span></div></div>
+    </div>
+    <div>
+      <h3>Toolbox / certification</h3>
+      <div class="toolbox"><span>Python</span><span>SQL</span><span>pandas</span><span>PySpark</span><span>PyTorch</span><span>Docker</span><span>AWS</span><span>Git</span></div>
+      <div class="cert"><small>AWS Certified</small><div>AI Practitioner (AIF-C01)</div></div>
+    </div>
+  </section>
+
+  <section id="community" class="off">
+    <div class="off-head"><h3>Off the clock / campus &amp; community</h3><span>KAMADHIS · DHARMASANTI · PIONIR</span></div>
+    <div class="off-grid">
+      <div class="off-card"><svg viewBox="0 0 400 104" preserveAspectRatio="none"><rect width="400" height="104" fill="#1A2426"/><circle cx="110" cy="42" r="16" fill="#3A4A46"/><path d="M78 104c0-30 14-48 32-48s32 18 32 48" fill="#3A4A46"/><circle cx="250" cy="38" r="14" fill="#2E3C3A"/><path d="M222 104c0-26 12-44 28-44s28 18 28 44" fill="#2E3C3A"/></svg><div class="cap">Kamadhis UGM — President</div></div>
+      <div class="off-card"><svg viewBox="0 0 400 104" preserveAspectRatio="none"><rect width="400" height="104" fill="#1C2224"/><path d="M0 74c56-18 100-4 144-18s92 0 136-16 80 0 120-10v74H0Z" fill="#2A3432"/><circle cx="300" cy="38" r="14" fill="#3A4A46"/><path d="M272 104c0-26 12-44 28-44s28 18 28 44" fill="#3A4A46"/></svg><div class="cap">Dharmasanti Waisak — Coordinator</div></div>
+      <div class="off-card"><svg viewBox="0 0 400 104" preserveAspectRatio="none"><rect width="400" height="104" fill="#20282A"/><rect y="68" width="400" height="36" fill="#2A3432"/><circle cx="120" cy="40" r="15" fill="#3A4A46"/><path d="M90 104c0-28 13-46 30-46s30 18 30 46" fill="#3A4A46"/><circle cx="280" cy="36" r="13" fill="#2E3C3A"/><path d="M254 104c0-24 11-42 26-42s26 18 26 42" fill="#2E3C3A"/></svg><div class="cap">PIONIR 2025 — Co-Facilitator</div></div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="mail">kenjiratanaputra@gmail.com</div>
+    <div class="footer-links"><a href="#">LinkedIn ↗</a><a href="#">GitHub ↗</a><a href="#">Download CV ↓</a><span>© 2026</span></div>
+  </footer>
+</div>
+</body>
+</html>

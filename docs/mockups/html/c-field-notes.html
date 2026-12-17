@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Kenji Ratanaputra — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F2;
+    --paper-2:#F4EEE4;
+    --ink:#1E1E1E;
+    --green:#24483E;
+    --terra:#C96F4A;
+    --mustard:#E3B23C;
+    --line:#E3DACB;
+    --muted:#6E665C;
+    --white:#FFFDF9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    width:1440px;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:1440px;
+    padding:26px 64px 34px;
+    background:
+      radial-gradient(circle at 90% 4%,rgba(227,178,60,.13),transparent 28%),
+      radial-gradient(circle at 4% 44%,rgba(201,111,74,.07),transparent 24%),
+      var(--paper);
+    position:relative;
+    overflow:hidden;
+  }
+  .page:before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(30,30,30,.05) .6px,transparent .6px);
+    background-size:7px 7px;
+    opacity:.35;pointer-events:none;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;position:relative;z-index:2}
+  .brand{font-family:"Source Serif 4",Georgia,serif;font-size:22px;letter-spacing:-.02em}
+  .links{display:flex;gap:26px;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .links a{color:var(--muted);text-decoration:none}
+  .nav-cta{border:1px solid var(--green);color:var(--green);padding:9px 14px;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  .hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:52px;align-items:center;padding:38px 0 28px;position:relative;z-index:2}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px}
+  .eyebrow:before{content:"";width:28px;height:1px;background:var(--terra)}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:82px;line-height:.94;letter-spacing:-.045em;margin:15px 0 13px;max-width:560px}
+  .role{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);line-height:1.7}
+  .intro{font-size:15.5px;line-height:1.68;color:var(--muted);max-width:490px;margin:20px 0 0}
+  .intro b{color:var(--ink);font-weight:600}
+  .actions{display:flex;gap:12px;margin-top:24px}
+  .btn{padding:12px 16px;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+  .btn-solid{background:var(--green);color:var(--white);border:1px solid var(--green)}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+  .hero-pipeline{position:absolute;left:0;top:420px;width:900px;height:180px;opacity:.20;pointer-events:none;z-index:0}
+  .hero-wash{position:absolute;left:-90px;top:10px;width:700px;height:370px;background:radial-gradient(ellipse at 46% 44%,rgba(251,248,242,.97) 0%,rgba(251,248,242,.9) 44%,rgba(251,248,242,0) 76%);z-index:0;pointer-events:none}
+  .hero > div:not(.hero-wash){position:relative;z-index:1}
+  .hero-photo{position:relative;justify-self:end;width:600px;height:590px}
+  .photo-frame{width:540px;height:540px;border:1px solid var(--ink);background:var(--paper-2);position:absolute;right:0;top:0;overflow:hidden;box-shadow:14px 14px 0 rgba(36,72,62,.1)}
+  .photo-frame svg{display:block;width:100%;height:100%}
+  .photo-cap{position:absolute;left:0;bottom:0;width:300px;background:var(--white);border:1px solid var(--ink);padding:12px 14px;box-shadow:8px 8px 0 rgba(30,30,30,.06)}
+  .photo-cap small{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+  .photo-cap div{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.15;margin-top:4px}
+  .photo-cap p{font-size:9.5px;line-height:1.45;color:var(--muted);margin:5px 0 0}
+  .stamp{position:absolute;right:10px;bottom:18px;width:86px;height:86px;border:1px solid var(--green);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:"JetBrains Mono",monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--white);transform:rotate(-8deg)}
+  .rule{display:flex;align-items:center;gap:14px;margin:8px 0 18px;position:relative;z-index:2}
+  .rule span{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .rule:after{content:"";height:1px;background:var(--line);flex:1}
+  .work{position:relative;z-index:2}
+  .work-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:15px}
+  .work-head h2{font-family:"Source Serif 4",Georgia,serif;font-size:38px;letter-spacing:-.03em;font-weight:500;margin:0}
+  .filters{display:flex;gap:7px}
+  .filter{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted);background:var(--white)}
+  .filter.active{background:var(--green);border-color:var(--green);color:var(--white)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{border:1px solid var(--ink);background:var(--white);display:flex;flex-direction:column;min-height:330px}
+  .preview{height:176px;border-bottom:1px solid var(--ink);position:relative;overflow:hidden;background:var(--paper-2)}
+  .preview .fig{position:absolute;left:10px;top:9px;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.08em;color:var(--muted);z-index:2}
+  .preview svg{display:block;width:100%;height:100%}
+  .card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{font-family:"Source Serif 4",Georgia,serif;font-size:23px;line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:500}
+  .card p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);padding:3px 5px;color:var(--muted);background:var(--paper)}
+  .community{margin-top:28px;border-top:1px solid var(--ink);padding-top:18px;position:relative;z-index:2}
+  .community-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+  .community-copy h2{font-family:"Source Serif 4",Georgia,serif;font-size:38px;line-height:1.0;letter-spacing:-.03em;font-weight:500;margin:0 0 12px}
+  .community-copy p{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0 0 14px;max-width:380px}
+  .quote{border-left:3px solid var(--terra);padding:2px 0 2px 14px;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:var(--green);max-width:390px}
+  .log-label{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-top:16px;margin-bottom:2px}
+  .roles{margin-top:4px;display:flex;flex-direction:column;gap:0}
+  .role-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:10.5px;color:var(--muted)}
+  .role-row b{color:var(--ink);font-weight:500}
+  .role-row span{font-family:"JetBrains Mono",monospace;font-size:7.5px;text-transform:uppercase;letter-spacing:.04em;text-align:right;white-space:nowrap}
+  .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .gphoto{border:1px solid var(--ink);height:188px;background:var(--paper-2);position:relative;overflow:hidden}
+  .gphoto svg{display:block;width:100%;height:100%}
+  .gphoto .cap{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--ink);padding:6px 8px;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .gphoto .cap b{color:var(--ink);font-weight:500}
+  .experience{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:22px;position:relative;z-index:2}
+  .experience h3{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+  .exp-row{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:10.5px;line-height:1.45}
+  .exp-row time{font-family:"JetBrains Mono",monospace;font-size:8px;color:var(--terra)}
+  .exp-row b{display:block;font-size:11px;color:var(--ink);font-weight:600}
+  .exp-row span{color:var(--muted)}
+  .toolbox{display:flex;flex-wrap:wrap;gap:5px}
+  .toolbox span{font-family:"JetBrains Mono",monospace;font-size:8px;border:1px solid var(--line);padding:5px 7px;background:var(--white);color:var(--muted)}
+  .cert{margin-top:11px;border:1px solid var(--line);background:var(--white);padding:10px 12px}
+  .cert small{font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+  .cert div{font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin-top:3px}
+  .footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);margin-top:22px;padding-top:15px;position:relative;z-index:2}
+  .footer .mail{font-family:"Source Serif 4",Georgia,serif;font-size:24px;letter-spacing:-.02em}
+  .footer-links{display:flex;gap:18px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .footer-links a{color:var(--ink);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="nav">
+    <div class="brand">Kenji Ratanaputra</div>
+    <nav class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#community">Community</a><a href="#contact">Contact</a></nav>
+    <a class="nav-cta" href="#contact">Let's talk ↗</a>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-pipeline" viewBox="0 0 900 220" aria-hidden="true" shape-rendering="crispEdges">
+      <g stroke="#24483E" stroke-width="3">
+        <path d="M150 110h70"/><path d="M330 110h70"/><path d="M510 110h70"/>
+        <path d="M260 110v50h60"/><path d="M440 110v50h60"/>
+      </g>
+      <g font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle" fill="#1E1E1E">
+        <rect x="40" y="78" width="110" height="64" fill="#FBF8F2" stroke="#1E1E1E" stroke-width="3"/>
+        <text x="95" y="116">SOURCE</text>
+        <rect x="220" y="78" width="110" height="64" fill="#FBF8F2" stroke="#1E1E1E" stroke-width="3"/>
+        <text x="275" y="116">CLEAN</text>
+        <rect x="400" y="78" width="110" height="64" fill="#FBF8F2" stroke="#1E1E1E" stroke-width="3"/>
+        <text x="455" y="116">MODEL</text>
+        <rect x="580" y="78" width="110" height="64" fill="#24483E" stroke="#1E1E1E" stroke-width="3"/>
+        <text x="635" y="116" fill="#FBF8F2">INSIGHT</text>
+      </g>
+      <g fill="#C96F4A">
+        <rect x="205" y="104" width="10" height="10"/><rect x="385" y="104" width="10" height="10"/><rect x="565" y="104" width="10" height="10"/>
+        <rect x="290" y="170" width="10" height="10"/><rect x="470" y="170" width="10" height="10"/>
+      </g>
+      <g fill="#E3B23C">
+        <rect x="40" y="180" width="80" height="6"/><rect x="140" y="180" width="120" height="6"/><rect x="280" y="180" width="60" height="6"/><rect x="360" y="180" width="140" height="6"/><rect x="520" y="180" width="90" height="6"/>
+      </g>
+      <g font-family="JetBrains Mono,monospace" font-size="9" fill="#6E665C">
+        <text x="40" y="205">collect</text><text x="220" y="205">validate</text><text x="400" y="205">learn</text><text x="580" y="205">decide</text>
+      </g>
+    </svg>
+    <div class="hero-wash"></div>
+    <div>
+      <div class="eyebrow">Field notes / 2026</div>
+      <h1>Kenji<br>Ratanaputra</h1>
+      <div class="role">Data Analyst / Data Engineer<br>Community builder · Volunteer · Yogyakarta</div>
+      <p class="intro">I like the moment a messy dataset becomes a <b>clear decision</b>. CS at UGM, currently interning at Diskominfo Kulon Progo — and I keep showing up for people: 49 volunteers at Borobudur, community service with Kamadhis, PIONIR facilitator.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#contact">Download CV ↗</a>
+        <a class="btn btn-ghost" href="#work">View Work →</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <svg viewBox="0 0 540 540" aria-label="Portrait placeholder">
+          <rect width="540" height="540" fill="#E9DFCF"/>
+          <rect width="540" height="540" fill="url(#cgrid)" opacity=".4"/>
+          <circle cx="270" cy="196" r="92" fill="#C8B69E"/>
+          <path d="M110 540c0-132 72-210 160-210s160 78 160 210" fill="#C8B69E"/>
+          <path d="M186 174c10-54 48-88 84-88s74 34 84 88" fill="#B7A48B"/>
+          <defs><pattern id="cgrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#1E1E1E" stroke-opacity=".07"/></pattern></defs>
+        </svg>
+      </div>
+      <div class="photo-cap">
+        <small>Currently</small>
+        <div>Yogyakarta, Indonesia</div>
+        <p>CS at UGM · intern at Diskominfo Kulon Progo · president of Kamadhis UGM.</p>
+      </div>
+      <div class="stamp">OPEN TO<br>INTERNSHIP<br>2026</div>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <div class="rule"><span>01 / Selected work</span></div>
+    <div class="work-head">
+      <h2>Work with a point of view.</h2>
+      <div class="filters"><span class="filter active">All</span><span class="filter">Analysis</span><span class="filter">Engineering</span><span class="filter">NLP</span><span class="filter">CV</span></div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="preview">
+          <div class="fig">FIG. 01 — DATSAI</div>
+          <svg viewBox="0 0 380 176" preserveAspectRatio="none">
+            <rect width="380" height="176" fill="#F4EEE4"/>
+            <g stroke="#E3DACB"><path d="M0 44h380M0 88h380M0 132h380"/></g>
+            <path d="M18 138L62 124L106 130L150 96L194 104L238 70L282 78L326 42L364 52" fill="none" stroke="#24483E" stroke-width="3"/>
+            <path d="M18 138L62 124L106 130L150 96L194 104L238 70L282 78L326 42L364 52V176H18Z" fill="#24483E" opacity=".08"/>
+            <circle cx="326" cy="42" r="5" fill="#C96F4A"/>
+          </svg>
+        </div>
+        <div class="card-body"><h3>Stock Return Prediction</h3><p>JPX market data, feature engineering, Cleanlab, and time-aware validation. Built to be questioned.</p><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Cleanlab</span></div></div>
+      </article>
+      <article class="card">
+        <div class="preview">
+          <div class="fig">FIG. 02 — GEOPOLITICS NLP</div>
+          <svg viewBox="0 0 380 176" preserveAspectRatio="none">
+            <rect width="380" height="176" fill="#F4EEE4"/>
+            <g fill="#24483E"><rect x="40" y="96" width="26" height="54"/><rect x="82" y="72" width="26" height="78"/><rect x="124" y="106" width="26" height="44"/><rect x="166" y="54" width="26" height="96"/></g>
+            <g fill="#C96F4A"><rect x="222" y="86" width="26" height="64"/><rect x="264" y="62" width="26" height="88"/><rect x="306" y="98" width="26" height="52"/></g>
+            <path d="M20 42h340" stroke="#1E1E1E" opacity=".18"/>
+          </svg>
+        </div>
+        <div class="card-body"><h3>Geopolitics &amp; USD/IDR</h3><p>CNBC news scraping, VADER + Loughran-McDonald, TF-IDF/SVD, aligned to Bank Indonesia trading dates.</p><div class="tags"><span class="tag">NLP</span><span class="tag">VADER</span><span class="tag">TF-IDF</span></div></div>
+      </article>
+      <article class="card">
+        <div class="preview">
+          <div class="fig">FIG. 03 — RUANG PUISI</div>
+          <svg viewBox="0 0 380 176" preserveAspectRatio="none">
+            <rect width="380" height="176" fill="#F4EEE4"/>
+            <rect x="34" y="26" width="312" height="124" fill="#FFFDF9" stroke="#1E1E1E"/>
+            <rect x="34" y="26" width="312" height="18" fill="#24483E"/>
+            <circle cx="44" cy="35" r="3" fill="#E3B23C"/><circle cx="54" cy="35" r="3" fill="#FFFDF9"/><circle cx="64" cy="35" r="3" fill="#FFFDF9"/>
+            <rect x="48" y="58" width="76" height="76" fill="#FBF8F2" stroke="#E3DACB"/>
+            <rect x="136" y="58" width="184" height="8" fill="#1E1E1E" opacity=".75"/>
+            <rect x="136" y="74" width="150" height="5" fill="#E3DACB"/>
+            <rect x="136" y="86" width="166" height="5" fill="#E3DACB"/>
+            <rect x="136" y="106" width="58" height="18" fill="#E3B23C"/>
+            <rect x="202" y="106" width="58" height="18" fill="#24483E"/>
+            <rect x="268" y="106" width="50" height="18" fill="#FBF8F2" stroke="#E3DACB"/>
+          </svg>
+        </div>
+        <div class="card-body"><h3>Ruang Puisi</h3><p>Event-driven poetry platform: 6 APIs, 7 workers, RabbitMQ, Redis, MySQL, observability, live deploy.</p><div class="tags"><span class="tag">FastAPI</span><span class="tag">RabbitMQ</span><span class="tag">Docker</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="community" class="community">
+    <div class="community-grid">
+      <div class="community-copy">
+        <h2>Campus, community &amp; volunteering</h2>
+        <p>Volunteering is where I learned to coordinate, listen, and follow through — from 49 volunteers at Borobudur to community service with Kamadhis. Data work is collaborative in the same way.</p>
+        <div class="quote">&ldquo;Coordination is a form of care.&rdquo;</div>
+        <div class="log-label">Volunteer log</div>
+        <div class="roles">
+          <div class="role-row"><b>Coordinator, Dharmasanti Waisak 2026</b><span>49 volunteers · Borobudur</span></div>
+          <div class="role-row"><b>Staff, Social &amp; Community Service</b><span>Kamadhis UGM · 2025</span></div>
+          <div class="role-row"><b>Co-Facilitator, PIONIR 2025</b><span>UGM orientation</span></div>
+          <div class="role-row"><b>President, Kamadhis UGM</b><span>30 members · 8 divisions</span></div>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <div class="gphoto">
+          <svg viewBox="0 0 400 188" preserveAspectRatio="none"><rect width="400" height="188" fill="#DDE3D7"/><circle cx="96" cy="68" r="24" fill="#B7C4AE"/><path d="M48 188c0-48 22-76 48-76s48 28 48 76" fill="#B7C4AE"/><circle cx="226" cy="64" r="20" fill="#C8B69E"/><path d="M188 188c0-42 18-68 38-68s38 26 38 68" fill="#C8B69E"/><circle cx="326" cy="70" r="22" fill="#AEBDA4"/><path d="M288 188c0-44 18-70 38-70s38 26 38 70" fill="#AEBDA4"/><rect y="150" width="400" height="38" fill="#24483E" opacity=".12"/></svg>
+          <div class="cap"><b>Kamadhis UGM</b><span>President · 2026</span></div>
+        </div>
+        <div class="gphoto">
+          <svg viewBox="0 0 400 188" preserveAspectRatio="none"><rect width="400" height="188" fill="#E8DCCB"/><path d="M0 142c52-22 96-4 140-22s78 0 122-20 86-2 138-18v106H0Z" fill="#C9B99A"/><circle cx="104" cy="66" r="22" fill="#B7A48B"/><path d="M66 188c0-42 18-66 38-66s38 24 38 66" fill="#B7A48B"/><circle cx="300" cy="60" r="20" fill="#8B7A63"/><path d="M266 188c0-38 16-62 34-62s34 24 34 62" fill="#8B7A63"/></svg>
+          <div class="cap"><b>Dharmasanti Waisak</b><span>49 volunteers</span></div>
+        </div>
+        <div class="gphoto">
+          <svg viewBox="0 0 400 188" preserveAspectRatio="none"><rect width="400" height="188" fill="#E3D5C2"/><rect y="124" width="400" height="64" fill="#C96F4A" opacity=".18"/><circle cx="118" cy="70" r="22" fill="#B7A48B"/><path d="M80 188c0-42 18-66 38-66s38 24 38 66" fill="#B7A48B"/><circle cx="284" cy="66" r="20" fill="#C8B69E"/><path d="M250 188c0-38 16-62 34-62s34 24 34 62" fill="#C8B69E"/><path d="M20 158h360" stroke="#1E1E1E" opacity=".18"/></svg>
+          <div class="cap"><b>PIONIR 2025</b><span>Co-Facilitator</span></div>
+        </div>
+        <div class="gphoto">
+          <svg viewBox="0 0 400 188" preserveAspectRatio="none"><rect width="400" height="188" fill="#DCE1D6"/><rect y="120" width="400" height="68" fill="#24483E" opacity=".12"/><circle cx="124" cy="66" r="21" fill="#AEBDA4"/><path d="M88 188c0-40 17-64 36-64s36 24 36 64" fill="#AEBDA4"/><circle cx="284" cy="60" r="19" fill="#C8B69E"/><path d="M252 188c0-36 15-60 32-60s32 24 32 60" fill="#C8B69E"/><path d="M0 148c60-14 112 4 168-12s100 0 152-14 80 0 80 0" fill="none" stroke="#C9B99A" stroke-width="8"/></svg>
+          <div class="cap"><b>Community Service</b><span>Kamadhis · 2025</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="experience">
+    <div>
+      <h3>Experience / leadership</h3>
+      <div class="exp-row"><time>2026 —</time><div><b>Intern, Diskominfo Kulon Progo</b><span>Frontend Next.js for an operational agriculture dashboard. 7-member team.</span></div></div>
+      <div class="exp-row"><time>2026 —</time><div><b>President, Kamadhis UGM</b><span>Strategic direction, 30 executive members, 8 divisions, budget and partnerships.</span></div></div>
+      <div class="exp-row"><time>2025 — 26</time><div><b>Coordinator, Dharmasanti Waisak</b><span>Recruited and managed 49 student volunteers; logistics at Borobudur.</span></div></div>
+    </div>
+    <div>
+      <h3>Toolbox / certification</h3>
+      <div class="toolbox"><span>Python</span><span>SQL</span><span>pandas</span><span>PySpark</span><span>PyTorch</span><span>Docker</span><span>AWS</span><span>Git</span></div>
+      <div class="cert"><small>AWS Certified</small><div>AI Practitioner (AIF-C01)</div></div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="mail">kenjiratanaputra@gmail.com</div>
+    <div class="footer-links"><a href="#">LinkedIn ↗</a><a href="#">GitHub ↗</a><a href="#">Download CV ↓</a><span>© 2026</span></div>
+  </footer>
+</div>
+</body>
+</html>
